@@ -1,8 +1,8 @@
-# 🎮 Termo de Bloqueio
+# 🎮 Palavrada
 
 **Transforme seu vício em apps em um hábito de treinar o cérebro!**
 
-Um app iOS que bloqueia suas redes sociais até você resolver palavras do Termo. Desenvolvido com SwiftUI e FamilyControls.
+Um app iOS que bloqueia suas redes sociais até você resolver palavras. Desenvolvido com SwiftUI e FamilyControls.
 
 [![iOS](https://img.shields.io/badge/iOS-17.0+-blue.svg)]()
 [![Swift](https://img.shields.io/badge/Swift-5.9-orange.svg)]()
@@ -13,7 +13,7 @@ Um app iOS que bloqueia suas redes sociais até você resolver palavras do Termo
 
 ## 🎯 O que é?
 
-Termo de Bloqueio combina produtividade com gamificação:
+Palavrada combina produtividade com gamificação:
 - 🔒 **Bloqueia apps** distrativos (Instagram, TikTok, etc)
 - 🧠 **Desafia seu cérebro** com palavras em português
 - ⏰ **Resetar diário** à meia-noite para criar rotina
@@ -30,7 +30,7 @@ Termo de Bloqueio combina produtividade com gamificação:
 - 100% local - zero telemetria
 
 ### 🎯 3 Modos de Jogo
-1. **Termo** (Fácil): 1 palavra, 6 tentativas
+1. **Palavrada** (Fácil): 1 palavra, 6 tentativas
 2. **Dueto** (Médio): 2 palavras, 7 tentativas
 3. **Quarteto** (Difícil): 4 palavras, 9 tentativas
 
@@ -158,8 +158,8 @@ Gerencia navegação e fluxo:
 
 1. **Clone o repositório:**
 ```bash
-git clone https://github.com/lucasdalpra/TermoDeBloqueio.git
-cd TermoDeBloqueio
+git clone https://github.com/lucasdalpra/Palavrada.git
+cd Palavrada
 ```
 
 2. **Abra no Xcode:**
@@ -283,7 +283,7 @@ if dailyProgress.isUnlocked {
 5. ✅ Deve mostrar tela verde "App Bloqueado"
 
 ### Testar Desbloqueio:
-1. Clique "Resolver Termo" na tela de bloqueio
+1. Clique "Resolver Palavrada" na tela de bloqueio
 2. Complete todos os jogos da dificuldade
 3. Feche o app
 4. ✅ Apps devem estar desbloqueados

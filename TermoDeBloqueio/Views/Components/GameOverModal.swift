@@ -77,11 +77,11 @@ struct GameOverModal: View {
                     VStack(spacing: 8) {
                         Text(isWin ? (allCompleted ? "INCRÍVEL!" : "PARABÉNS!") : "QUASE LÁ!")
                             .font(.system(size: 32, weight: .black, design: .rounded))
-                            .foregroundColor(Color(red: 0.20, green: 0.20, blue: 0.20))
+                            .foregroundColor(DesignTokens.Colors.textPrimary)
                         
                         Text(getMessage())
                             .font(.system(size: 16, weight: .medium, design: .rounded))
-                            .foregroundColor(Color(red: 0.50, green: 0.50, blue: 0.50))
+                            .foregroundColor(DesignTokens.Colors.textSecondary)
                             .multilineTextAlignment(.center)
                             .lineSpacing(4)
                             .padding(.horizontal, 20)
@@ -93,7 +93,7 @@ struct GameOverModal: View {
                             GeometryReader { geometry in
                                 ZStack(alignment: .leading) {
                                     RoundedRectangle(cornerRadius: 8)
-                                        .fill(Color(red: 0.92, green: 0.92, blue: 0.92))
+                                        .fill(DesignTokens.Colors.backgroundSecondary)
                                         .frame(height: 16)
                                     
                                     RoundedRectangle(cornerRadius: 8)

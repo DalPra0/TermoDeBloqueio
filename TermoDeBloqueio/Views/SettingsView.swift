@@ -7,7 +7,7 @@ struct SettingsView: View {
     
     var body: some View {
         ZStack {
-            Color(red: 0.97, green: 0.97, blue: 0.97)
+            DesignTokens.Colors.backgroundGrouped
                 .ignoresSafeArea()
             
             VStack(spacing: 0) {
@@ -15,7 +15,7 @@ struct SettingsView: View {
                     Button(action: { coordinator.showMenu() }) {
                         Image(systemName: "chevron.left")
                             .font(.system(size: 20, weight: .semibold))
-                            .foregroundColor(Color(red: 0.20, green: 0.20, blue: 0.20))
+                            .foregroundColor(DesignTokens.Colors.textPrimary)
                             .frame(width: 44, height: 44)
                     }
                     
@@ -23,7 +23,7 @@ struct SettingsView: View {
                     
                     Text("CONFIGURAÇÕES")
                         .font(.system(size: 18, weight: .bold))
-                        .foregroundColor(Color(red: 0.20, green: 0.20, blue: 0.20))
+                        .foregroundColor(DesignTokens.Colors.textPrimary)
                     
                     Spacer()
                     
@@ -40,7 +40,7 @@ struct SettingsView: View {
                             HStack {
                                 Text("Dificuldade do Bloqueio")
                                     .font(.system(size: 16, weight: .semibold))
-                                    .foregroundColor(Color(red: 0.30, green: 0.30, blue: 0.30))
+                                    .foregroundColor(DesignTokens.Colors.textPrimary)
                                 
                                 Spacer()
                                 
@@ -64,7 +64,7 @@ struct SettingsView: View {
                             if !blockManager.canChangeDifficulty {
                                 Text("Você já começou a jogar hoje. A dificuldade não pode ser alterada.")
                                     .font(.system(size: 13, weight: .regular))
-                                    .foregroundColor(Color(red: 0.60, green: 0.60, blue: 0.60))
+                                    .foregroundColor(DesignTokens.Colors.textSecondary)
                                     .lineLimit(2)
                             }
                             
@@ -91,14 +91,14 @@ struct SettingsView: View {
                         .padding(20)
                         .background(
                             RoundedRectangle(cornerRadius: 16)
-                                .fill(Color.white)
-                                .shadow(color: Color.black.opacity(0.05), radius: 8, y: 2)
+                                .fill(DesignTokens.Colors.cardBackground)
+                                .shadow(color: DesignTokens.Colors.cardShadow, radius: 8, y: 2)
                         )
                         
                         VStack(alignment: .leading, spacing: 16) {
                             Text("Apps Bloqueados")
                                 .font(.system(size: 16, weight: .semibold))
-                                .foregroundColor(Color(red: 0.30, green: 0.30, blue: 0.30))
+                                .foregroundColor(DesignTokens.Colors.textPrimary)
                             
                             Button(action: {
                                 coordinator.showAppSelection()
@@ -114,7 +114,7 @@ struct SettingsView: View {
                                     
                                     Image(systemName: "chevron.right")
                                         .font(.system(size: 14, weight: .semibold))
-                                        .foregroundColor(Color(red: 0.70, green: 0.70, blue: 0.70))
+                                        .foregroundColor(.white.opacity(0.8))
                                 }
                                 .foregroundColor(.white)
                                 .padding(.vertical, 16)
@@ -128,14 +128,14 @@ struct SettingsView: View {
                         .padding(20)
                         .background(
                             RoundedRectangle(cornerRadius: 16)
-                                .fill(Color.white)
-                                .shadow(color: Color.black.opacity(0.05), radius: 8, y: 2)
+                                .fill(DesignTokens.Colors.cardBackground)
+                                .shadow(color: DesignTokens.Colors.cardShadow, radius: 8, y: 2)
                         )
                         
                         VStack(alignment: .leading, spacing: 16) {
                             Text("Progresso Hoje")
                                 .font(.system(size: 16, weight: .semibold))
-                                .foregroundColor(Color(red: 0.30, green: 0.30, blue: 0.30))
+                                .foregroundColor(DesignTokens.Colors.textPrimary)
                             
                             VStack(spacing: 12) {
                                 ProgressRow(title: "Palavrada", isCompleted: blockManager.dailyProgress.completedGames.contains(.palavrada))
@@ -155,7 +155,7 @@ struct SettingsView: View {
                             HStack {
                                 Text("Status")
                                     .font(.system(size: 15, weight: .medium))
-                                    .foregroundColor(Color(red: 0.40, green: 0.40, blue: 0.40))
+                                    .foregroundColor(DesignTokens.Colors.textSecondary)
                                 
                                 Spacer()
                                 
@@ -167,62 +167,8 @@ struct SettingsView: View {
                         .padding(20)
                         .background(
                             RoundedRectangle(cornerRadius: 16)
-                                .fill(Color.white)
-                                .shadow(color: Color.black.opacity(0.05), radius: 8, y: 2)
-                        )
-                        
-                        VStack(alignment: .leading, spacing: 16) {
-                            Text("Debug")
-                                .font(.system(size: 16, weight: .semibold))
-                                .foregroundColor(Color(red: 0.30, green: 0.30, blue: 0.30))
-                            
-                            Button(action: {
-                                blockManager.toggleDebugBlock()
-                            }) {
-                                HStack {
-                                    Image(systemName: blockManager.isDebugBlocked ? "lock.fill" : "lock.open.fill")
-                                        .font(.system(size: 18, weight: .semibold))
-                                    
-                                    Text(blockManager.isDebugBlocked ? "Desbloquear Apps (Debug)" : "Bloquear Apps (Debug)")
-                                        .font(.system(size: 15, weight: .semibold))
-                                    
-                                    Spacer()
-                                }
-                                .foregroundColor(.white)
-                                .padding(.vertical, 16)
-                                .padding(.horizontal, 20)
-                                .background(
-                                    RoundedRectangle(cornerRadius: 12)
-                                        .fill(blockManager.isDebugBlocked ? Color(red: 0.90, green: 0.30, blue: 0.30) : Color(red: 0.40, green: 0.71, blue: 0.38))
-                                )
-                            }
-                            
-                            Button(action: {
-                                blockManager.resetProgress()
-                            }) {
-                                HStack {
-                                    Image(systemName: "arrow.counterclockwise")
-                                        .font(.system(size: 18, weight: .semibold))
-                                    
-                                    Text("Resetar Progresso do Dia")
-                                        .font(.system(size: 15, weight: .semibold))
-                                    
-                                    Spacer()
-                                }
-                                .foregroundColor(.white)
-                                .padding(.vertical, 16)
-                                .padding(.horizontal, 20)
-                                .background(
-                                    RoundedRectangle(cornerRadius: 12)
-                                        .fill(Color(red: 0.45, green: 0.45, blue: 0.45))
-                                )
-                            }
-                        }
-                        .padding(20)
-                        .background(
-                            RoundedRectangle(cornerRadius: 16)
-                                .fill(Color.white)
-                                .shadow(color: Color.black.opacity(0.05), radius: 8, y: 2)
+                                .fill(DesignTokens.Colors.cardBackground)
+                                .shadow(color: DesignTokens.Colors.cardShadow, radius: 8, y: 2)
                         )
                     }
                     .padding(24)

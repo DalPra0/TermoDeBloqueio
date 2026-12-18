@@ -17,15 +17,9 @@ struct LockScreenView: View {
     
     var body: some View {
         ZStack {
-            LinearGradient(
-                colors: blockManager.isBlocked 
-                    ? [Color(red: 0.10, green: 0.10, blue: 0.10), Color(red: 0.18, green: 0.18, blue: 0.18)]
-                    : [Color(red: 0.35, green: 0.66, blue: 0.33), Color(red: 0.45, green: 0.76, blue: 0.43)],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-            .ignoresSafeArea()
-            .animation(.easeInOut(duration: 0.6), value: blockManager.isBlocked)
+            (blockManager.isBlocked ? DesignTokens.Colors.lockScreenBlocked : DesignTokens.Colors.lockScreenUnlocked)
+                .ignoresSafeArea()
+                .animation(.easeInOut(duration: 0.6), value: blockManager.isBlocked)
             
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 32) {
@@ -67,6 +61,9 @@ struct LockScreenView: View {
                     }
                     .scaleEffect(showContent ? 1.0 : 0.5)
                     .opacity(showContent ? 1.0 : 0.0)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(blockManager.isBlocked ? "Dispositivo bloqueado" : "Apps desbloqueados")
+                    .accessibilityHint(blockManager.isBlocked ? "Complete os jogos para desbloquear" : "Você completou todos os jogos de hoje")
                     
                     VStack(spacing: 16) {
                         Text(blockManager.isBlocked ? "Dispositivo Bloqueado" : "Apps Desbloqueados!")
@@ -92,12 +89,12 @@ struct LockScreenView: View {
                         
                         Text(getMessage())
                             .font(.system(size: 17, weight: .regular, design: .rounded))
-                            .foregroundColor(blockManager.isBlocked 
-                                ? Color(red: 0.75, green: 0.75, blue: 0.75)
-                                : Color.white.opacity(0.9))
+                            .foregroundColor(.white.opacity(0.9))
                             .multilineTextAlignment(.center)
                             .padding(.horizontal, 40)
                             .lineSpacing(4)
+                            .accessibilityAddTraits(.isStaticText)
+                            .accessibilityLabel(getMessage())
                         
                         if blockManager.isBlocked {
                             VStack(spacing: 12) {
@@ -324,7 +321,7 @@ struct LockScreenView: View {
             return "Parabéns! Você completou todos os desafios de hoje!"
         } else if remaining.count == 1 {
             let nextGame = getNextIncompleteGame()
-            let gameName = nextGame == .termo ? "Termo" : (nextGame == .dueto ? "Dueto" : "Quarteto")
+            let gameName = nextGame == .palavrada ? "Palavrada" : (nextGame == .dueto ? "Dueto" : "Quarteto")
             return "Falta apenas 1 jogo para desbloquear seus apps:\n\(gameName)"
         } else {
             return "Complete \(remaining.count) jogos para desbloquear seus apps"
@@ -341,8 +338,8 @@ struct LockScreenView: View {
     
     private func navigateToGame(_ gameType: GameType) {
         switch gameType {
-        case .termo:
-            coordinator.showTermo()
+        case .palavrada:
+            coordinator.showPalavrada()
         case .dueto:
             coordinator.showDueto()
         case .quarteto:
@@ -362,8 +359,8 @@ struct GameProgressCard: View {
     
     var title: String {
         switch gameType {
-        case .termo:
-            return "Termo"
+        case .palavrada:
+            return "Palavrada"
         case .dueto:
             return "Dueto"
         case .quarteto:
@@ -373,7 +370,7 @@ struct GameProgressCard: View {
     
     var subtitle: String {
         switch gameType {
-        case .termo:
+        case .palavrada:
             return "1 palavra · 6 tentativas"
         case .dueto:
             return "2 palavras · 7 tentativas"
@@ -384,7 +381,7 @@ struct GameProgressCard: View {
     
     var icon: String {
         switch gameType {
-        case .termo:
+        case .palavrada:
             return "a.square.fill"
         case .dueto:
             return "square.split.2x1.fill"
@@ -395,7 +392,7 @@ struct GameProgressCard: View {
     
     var color: Color {
         switch gameType {
-        case .termo:
+        case .palavrada:
             return Color(red: 0.40, green: 0.71, blue: 0.38)
         case .dueto:
             return Color(red: 0.85, green: 0.73, blue: 0.20)

@@ -8,6 +8,7 @@ struct LetterBoxView: View {
     
     @State private var scale: CGFloat = 1.0
     @State private var hasAnimated = false
+    @Environment(\.accessibilityReduceMotion) var reduceMotion
     
     private var fontSize: CGFloat {
         size * 0.52
@@ -23,16 +24,36 @@ struct LetterBoxView: View {
                 )
             
             if !letter.isEmpty {
-                Text(letter.uppercased())
-                    .font(.system(size: fontSize, weight: .bold))
-                    .foregroundColor(textColor)
+                ZStack {
+                    Text(letter.uppercased())
+                        .font(.system(size: fontSize, weight: .bold))
+                        .foregroundColor(textColor)
+                    
+                    // Símbolos de acessibilidade para daltonismo
+                    if status != .none {
+                        VStack {
+                            Spacer()
+                            HStack {
+                                Spacer()
+                                Image(systemName: statusSymbol)
+                                    .font(.system(size: fontSize * 0.35, weight: .bold))
+                                    .foregroundColor(textColor.opacity(0.9))
+                                    .padding(3)
+                            }
+                        }
+                    }
+                }
             }
         }
         .frame(width: size, height: size)
         .scaleEffect(scale)
-        .animation(.spring(response: 0.3, dampingFraction: 0.6), value: scale)
+        .animation(reduceMotion ? nil : .spring(response: 0.3, dampingFraction: 0.6), value: scale)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(accessibilityLabel)
+        .accessibilityHint(accessibilityHint)
+        .accessibilityAddTraits(accessibilityTraits)
         .onChange(of: letter) { oldValue, newValue in
-            if !newValue.isEmpty && oldValue.isEmpty {
+            if !newValue.isEmpty && oldValue.isEmpty && !reduceMotion {
                 scale = 1.1
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
                     scale = 1.0
@@ -40,7 +61,7 @@ struct LetterBoxView: View {
             }
         }
         .onChange(of: status) { oldValue, newValue in
-            if newValue != .none && !hasAnimated {
+            if newValue != .none && !hasAnimated && !reduceMotion {
                 hasAnimated = true
                 withAnimation(.spring(response: 0.5, dampingFraction: 0.7)) {
                     scale = 1.05
@@ -57,20 +78,20 @@ struct LetterBoxView: View {
     private var backgroundColor: Color {
         switch status {
         case .none:
-            return Color.white
+            return DesignTokens.Colors.cardBackground
         case .wrong:
-            return Color(red: 0.45, green: 0.45, blue: 0.45)
+            return DesignTokens.Colors.absent
         case .misplaced:
-            return Color(red: 0.85, green: 0.73, blue: 0.20)
+            return DesignTokens.Colors.wrongPosition
         case .correct:
-            return Color(red: 0.40, green: 0.71, blue: 0.38)
+            return DesignTokens.Colors.correctPosition
         }
     }
     
     private var borderColor: Color {
         switch status {
         case .none:
-            return letter.isEmpty ? Color.gray.opacity(0.25) : Color(red: 0.53, green: 0.53, blue: 0.53)
+            return letter.isEmpty ? DesignTokens.Colors.separator : DesignTokens.Colors.textTertiary
         default:
             return Color.clear
         }
@@ -79,9 +100,62 @@ struct LetterBoxView: View {
     private var textColor: Color {
         switch status {
         case .none:
-            return .black
+            return DesignTokens.Colors.textPrimary
         default:
             return .white
         }
+    }
+    
+    // MARK: - Símbolos para Acessibilidade (Daltonismo)
+    private var statusSymbol: String {
+        switch status {
+        case .correct:
+            return "checkmark.circle.fill"
+        case .misplaced:
+            return "arrow.triangle.2.circlepath"
+        case .wrong:
+            return "xmark.circle.fill"
+        case .none:
+            return ""
+        }
+    }
+    
+    // MARK: - VoiceOver Acessibilidade
+    private var accessibilityLabel: String {
+        if letter.isEmpty {
+            return "Posição vazia"
+        }
+        
+        let letterName = letter.uppercased()
+        switch status {
+        case .correct:
+            return "Letra \(letterName), posição correta"
+        case .misplaced:
+            return "Letra \(letterName), existe mas posição errada"
+        case .wrong:
+            return "Letra \(letterName), não existe na palavra"
+        case .none:
+            return "Letra \(letterName)"
+        }
+    }
+    
+    private var accessibilityHint: String {
+        switch status {
+        case .correct:
+            return "Esta letra está na posição correta"
+        case .misplaced:
+            return "Esta letra existe na palavra mas em outra posição"
+        case .wrong:
+            return "Esta letra não existe na palavra"
+        case .none:
+            return ""
+        }
+    }
+    
+    private var accessibilityTraits: AccessibilityTraits {
+        if status != .none {
+            return [.isStaticText, .updatesFrequently]
+        }
+        return .isStaticText
     }
 }

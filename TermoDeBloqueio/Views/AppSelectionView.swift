@@ -9,7 +9,7 @@ struct AppSelectionView: View {
     
     var body: some View {
         ZStack {
-            Color(red: 0.97, green: 0.97, blue: 0.97)
+            DesignTokens.Colors.backgroundGrouped
                 .ignoresSafeArea()
             
             VStack(spacing: 0) {
@@ -17,7 +17,7 @@ struct AppSelectionView: View {
                     Button(action: { coordinator.showSettings() }) {
                         Image(systemName: "chevron.left")
                             .font(.system(size: 20, weight: .semibold))
-                            .foregroundColor(Color(red: 0.20, green: 0.20, blue: 0.20))
+                            .foregroundColor(DesignTokens.Colors.textPrimary)
                             .frame(width: 44, height: 44)
                     }
                     
@@ -25,7 +25,7 @@ struct AppSelectionView: View {
                     
                     Text("APPS PARA BLOQUEAR")
                         .font(.system(size: 16, weight: .bold))
-                        .foregroundColor(Color(red: 0.20, green: 0.20, blue: 0.20))
+                        .foregroundColor(DesignTokens.Colors.textPrimary)
                     
                     Spacer()
                     
@@ -46,11 +46,11 @@ struct AppSelectionView: View {
                                 
                                 Text("Autorização Necessária")
                                     .font(.system(size: 20, weight: .bold))
-                                    .foregroundColor(Color(red: 0.20, green: 0.20, blue: 0.20))
+                                    .foregroundColor(DesignTokens.Colors.textPrimary)
                                 
                                 Text("Precisamos de permissão para bloquear apps no seu dispositivo")
                                     .font(.system(size: 15, weight: .regular))
-                                    .foregroundColor(Color(red: 0.50, green: 0.50, blue: 0.50))
+                                    .foregroundColor(DesignTokens.Colors.textSecondary)
                                     .multilineTextAlignment(.center)
                                     .padding(.horizontal, 40)
                                 

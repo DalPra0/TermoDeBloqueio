@@ -12,7 +12,6 @@ class BlockManager: ObservableObject {
     private let userDefaults = UserDefaults.standard
     private let difficultyKey = "selectedDifficulty"
     private let progressKey = "dailyProgress"
-    private let debugBlockKey = "debugBlock"
     private let lastCheckDateKey = "lastCheckDate"
     private let appBlockingManager = AppBlockingManager.shared
     private var midnightCheckTimer: Timer?
@@ -107,8 +106,7 @@ class BlockManager: ObservableObject {
     }
     
     private func updateBlockState() {
-        let debugBlock = userDefaults.bool(forKey: debugBlockKey)
-        let shouldBlock = debugBlock ? true : !dailyProgress.isUnlocked
+        let shouldBlock = !dailyProgress.isUnlocked
         
         let hasAppsSelected = !appBlockingManager.selection.applicationTokens.isEmpty
         
@@ -131,16 +129,6 @@ class BlockManager: ObservableObject {
             userDefaults.set(data, forKey: progressKey)
             userDefaults.synchronize()
         }
-    }
-    
-    func toggleDebugBlock() {
-        let currentState = userDefaults.bool(forKey: debugBlockKey)
-        userDefaults.set(!currentState, forKey: debugBlockKey)
-        updateBlockState()
-    }
-    
-    var isDebugBlocked: Bool {
-        userDefaults.bool(forKey: debugBlockKey)
     }
     
     var canChangeDifficulty: Bool {

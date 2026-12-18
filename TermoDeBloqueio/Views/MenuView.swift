@@ -11,12 +11,8 @@ struct MenuView: View {
     
     var body: some View {
         ZStack {
-            LinearGradient(
-                colors: [Color(red: 0.96, green: 0.96, blue: 0.97), Color(red: 0.92, green: 0.92, blue: 0.94)],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-            .ignoresSafeArea()
+            DesignTokens.Colors.menuBackground
+                .ignoresSafeArea()
             
             VStack(spacing: 36) {
                 HStack(alignment: .center) {
@@ -27,15 +23,19 @@ struct MenuView: View {
                         
                         Text(blockManager.isBlocked ? "Bloqueado" : "Desbloqueado")
                             .font(.system(size: 14, weight: .semibold, design: .rounded))
-                            .foregroundColor(Color(red: 0.30, green: 0.30, blue: 0.30))
+                            .foregroundColor(DesignTokens.Colors.textPrimary)
                     }
                     .padding(.horizontal, 14)
                     .padding(.vertical, 8)
                     .background(
                         Capsule()
-                            .fill(Color.white)
-                            .shadow(color: .black.opacity(0.08), radius: 8, y: 2)
+                            .fill(DesignTokens.Colors.cardBackground)
+                            .shadow(color: DesignTokens.Colors.cardShadow, radius: 8, y: 2)
                     )
+                    .accessibilityElement(children: .combine)
+                    .accessibilityLabel("Status do bloqueio")
+                    .accessibilityValue(blockManager.isBlocked ? "Dispositivo bloqueado" : "Dispositivo desbloqueado")
+                    .accessibilityHint(blockManager.isBlocked ? "Complete os jogos para desbloquear" : "Apps estão liberados")
                     
                     Spacer()
                     
@@ -46,15 +46,17 @@ struct MenuView: View {
                     }) {
                         Image(systemName: "gearshape.fill")
                             .font(.system(size: 22, weight: .semibold))
-                            .foregroundColor(Color(red: 0.45, green: 0.45, blue: 0.45))
+                            .foregroundColor(DesignTokens.Colors.textSecondary)
                             .frame(width: 44, height: 44)
                             .background(
                                 Circle()
-                                    .fill(Color.white)
-                                    .shadow(color: .black.opacity(0.08), radius: 8, y: 2)
+                                    .fill(DesignTokens.Colors.cardBackground)
+                                    .shadow(color: DesignTokens.Colors.cardShadow, radius: 8, y: 2)
                             )
                     }
                     .accessibilityLabel("Configurações")
+                    .accessibilityHint("Abre as configurações do app")
+                    .accessibilityAddTraits(.isButton)
                 }
                 .padding(.horizontal, 24)
                 .padding(.top, 16)
@@ -82,13 +84,13 @@ struct MenuView: View {
                     
                     Text("PALAVRADA")
                         .font(.system(size: 44, weight: .black, design: .rounded))
-                        .foregroundColor(Color(red: 0.20, green: 0.20, blue: 0.20))
+                        .foregroundColor(DesignTokens.Colors.textPrimary)
                         .scaleEffect(showContent ? 1.0 : 0.8)
                         .opacity(showContent ? 1.0 : 0.0)
                     
-                    Text("DE BLOQUEIO")
+                    Text("Jogue para desbloquear")
                         .font(.system(size: 18, weight: .semibold, design: .rounded))
-                        .foregroundColor(Color(red: 0.50, green: 0.50, blue: 0.50))
+                        .foregroundColor(DesignTokens.Colors.textSecondary)
                         .opacity(showContent ? 1.0 : 0.0)
                     
                     if blockManager.isBlocked {

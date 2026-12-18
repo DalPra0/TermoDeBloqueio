@@ -13,7 +13,7 @@ class ShieldConfigurationExtension: ShieldConfigurationDataSource {
                 color: .white
             ),
             subtitle: ShieldConfiguration.Label(
-                text: "Complete a Palavrada para desbloquear",
+                text: "Complete o Palavrada para desbloquear",
                 color: UIColor(white: 0.7, alpha: 1.0)
             ),
             primaryButtonLabel: ShieldConfiguration.Label(
@@ -42,7 +42,7 @@ class ShieldConfigurationExtension: ShieldConfigurationDataSource {
                 color: .white
             ),
             subtitle: ShieldConfiguration.Label(
-                text: "Complete a Palavrada para desbloquear",
+                text: "Complete o Palavrada para desbloquear",
                 color: UIColor(white: 0.7, alpha: 1.0)
             ),
             primaryButtonLabel: ShieldConfiguration.Label(

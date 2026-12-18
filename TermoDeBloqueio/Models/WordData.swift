@@ -48,7 +48,7 @@ class WordData {
     func getDailyWord() -> String {
         let calendar = Calendar.current
         let today = calendar.startOfDay(for: Date())
-        let referenceDate = calendar.date(from: DateComponents(year: 2024, month: 1, day: 1))!
+        let referenceDate = calendar.date(from: DateComponents(year: 2025, month: 1, day: 1))!
         let daysSinceReference = calendar.dateComponents([.day], from: referenceDate, to: today).day ?? 0
         
         var randomGenerator = SeededRandomGenerator(seed: UInt64(daysSinceReference))
@@ -58,19 +58,25 @@ class WordData {
         var previousWord = ""
         
         repeat {
-            let randomIndex = Int(randomGenerator.next() % UInt64(allWords.count))
+            let randomValue = randomGenerator.next()
+            let randomIndex = Int((randomValue * UInt64(allWords.count)) / UInt64.max)
             candidateWord = allWords[randomIndex]
             
             if attempts > 0 {
                 let prevSeed = UInt64(daysSinceReference - 1)
                 var prevGenerator = SeededRandomGenerator(seed: prevSeed)
-                let prevIndex = Int(prevGenerator.next() % UInt64(allWords.count))
+                let prevRandomValue = prevGenerator.next()
+                let prevIndex = Int((prevRandomValue * UInt64(allWords.count)) / UInt64.max)
                 previousWord = allWords[prevIndex]
             }
             
             attempts += 1
             
         } while attempts < 100 && !isWordSuitableForPlay(candidateWord, previousWord: previousWord)
+        
+        #if DEBUG
+        print("📅 Palavra do dia (Palavrada): \(candidateWord.uppercased()) | Dia: \(daysSinceReference)")
+        #endif
         
         return candidateWord
     }
@@ -123,7 +129,7 @@ class WordData {
     func getDuetoWords() -> (String, String) {
         let calendar = Calendar.current
         let today = calendar.startOfDay(for: Date())
-        let referenceDate = calendar.date(from: DateComponents(year: 2024, month: 1, day: 1))!
+        let referenceDate = calendar.date(from: DateComponents(year: 2025, month: 1, day: 1))!
         let daysSinceReference = calendar.dateComponents([.day], from: referenceDate, to: today).day ?? 0
         
         var word1 = ""
@@ -131,7 +137,8 @@ class WordData {
         var randomGenerator = SeededRandomGenerator(seed: UInt64(daysSinceReference * 2))
         
         for _ in 0..<100 {
-            let index = Int(randomGenerator.next() % UInt64(allWords.count))
+            let randomValue = randomGenerator.next()
+            let index = Int((randomValue * UInt64(allWords.count)) / UInt64.max)
             let candidate = allWords[index]
             
             if word1.isEmpty {
@@ -148,13 +155,17 @@ class WordData {
             word2 = allWords[Int.random(in: 0..<allWords.count)]
         }
         
+        #if DEBUG
+        print("📅 Palavras do dia (Dueto): \(word1.uppercased()), \(word2.uppercased()) | Dia: \(daysSinceReference)")
+        #endif
+        
         return (word1, word2)
     }
     
     func getQuartetoWords() -> (String, String, String, String) {
         let calendar = Calendar.current
         let today = calendar.startOfDay(for: Date())
-        let referenceDate = calendar.date(from: DateComponents(year: 2024, month: 1, day: 1))!
+        let referenceDate = calendar.date(from: DateComponents(year: 2025, month: 1, day: 1))!
         let daysSinceReference = calendar.dateComponents([.day], from: referenceDate, to: today).day ?? 0
         
         var words: [String] = []
@@ -162,7 +173,8 @@ class WordData {
         
         var attempts = 0
         while words.count < 4 && attempts < 200 {
-            let index = Int(randomGenerator.next() % UInt64(allWords.count))
+            let randomValue = randomGenerator.next()
+            let index = Int((randomValue * UInt64(allWords.count)) / UInt64.max)
             let candidate = allWords[index]
             
             var isValid = isWordSuitableForPlay(candidate, previousWord: "")
@@ -184,6 +196,10 @@ class WordData {
         while words.count < 4 {
             words.append(allWords[Int.random(in: 0..<allWords.count)])
         }
+        
+        #if DEBUG
+        print("📅 Palavras do dia (Quarteto): \(words[0].uppercased()), \(words[1].uppercased()), \(words[2].uppercased()), \(words[3].uppercased()) | Dia: \(daysSinceReference)")
+        #endif
         
         return (words[0], words[1], words[2], words[3])
     }

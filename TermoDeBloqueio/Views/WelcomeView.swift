@@ -7,12 +7,8 @@ struct WelcomeView: View {
     
     var body: some View {
         ZStack {
-            LinearGradient(
-                colors: [Color(red: 0.96, green: 0.96, blue: 0.97), Color(red: 0.92, green: 0.92, blue: 0.94)],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-            .ignoresSafeArea()
+            DesignTokens.Colors.menuBackground
+                .ignoresSafeArea()
             
             VStack(spacing: 0) {
                 HStack {
@@ -24,7 +20,7 @@ struct WelcomeView: View {
                         }) {
                             Text("Pular")
                                 .font(.system(size: 16, weight: .semibold, design: .rounded))
-                                .foregroundColor(Color(red: 0.50, green: 0.50, blue: 0.50))
+                                .foregroundColor(DesignTokens.Colors.textSecondary)
                                 .padding(.horizontal, 20)
                                 .padding(.vertical, 10)
                         }
@@ -39,7 +35,7 @@ struct WelcomeView: View {
                     WelcomePage(
                         icon: "brain.head.profile",
                         iconColor: Color(red: 0.40, green: 0.71, blue: 0.38),
-                        title: "Bem-vindo ao\nPalavrada de Bloqueio",
+                        title: "Bem-vindo ao\nPalavrada",
                         subtitle: "Transforme seu vício em apps em um hábito de treinar o cérebro!",
                         features: [
                             ("checkmark.circle.fill", "Bloqueie apps distrativos"),
@@ -56,7 +52,7 @@ struct WelcomeView: View {
                         icon: "lock.shield.fill",
                         iconColor: Color(red: 0.90, green: 0.30, blue: 0.30),
                         title: "Como Funciona\no Bloqueio",
-                        subtitle: "Escolha apps que você quer usar menos (Instagram, TikTok, etc). Eles ficarão bloqueados até você resolver as Palavradas do dia.",
+                        subtitle: "Escolha apps que você quer usar menos (Instagram, TikTok, etc). Eles ficarão bloqueados até você resolver as palavras do dia.",
                         features: [
                             ("iphone.and.arrow.forward", "Selecione os apps"),
                             ("moon.zzz.fill", "Bloqueio automático à meia-noite"),

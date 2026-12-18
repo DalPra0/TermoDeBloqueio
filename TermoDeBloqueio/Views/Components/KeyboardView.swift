@@ -92,7 +92,9 @@ struct KeyButton: View {
         .scaleEffect(isPressed ? 0.94 : 1.0)
         .animation(.easeInOut(duration: 0.1), value: isPressed)
         .accessibilityLabel(accessibilityLabel)
-        .accessibilityHint(isSpecialKey ? "Botão especial" : "Letra \(key)")
+        .accessibilityHint(accessibilityHint)
+        .accessibilityAddTraits(.isButton)
+        .accessibilityValue(accessibilityValue)
     }
     
     private var isSpecialKey: Bool {
@@ -105,27 +107,59 @@ struct KeyButton: View {
         } else if key == "⌫" {
             return "Apagar letra"
         } else {
-            return key
+            return "Letra \(key)"
+        }
+    }
+    
+    private var accessibilityHint: String {
+        if key == "ENTER" {
+            return "Toque duas vezes para enviar a palavra atual"
+        } else if key == "⌫" {
+            return "Toque duas vezes para apagar a última letra"
+        } else {
+            switch status {
+            case .correct:
+                return "Esta letra já foi encontrada na posição correta"
+            case .misplaced:
+                return "Esta letra existe na palavra mas em outra posição"
+            case .wrong:
+                return "Esta letra não existe na palavra"
+            case .none:
+                return "Toque duas vezes para adicionar esta letra"
+            }
+        }
+    }
+    
+    private var accessibilityValue: String {
+        switch status {
+        case .correct:
+            return "Posição correta"
+        case .misplaced:
+            return "Posição incorreta"
+        case .wrong:
+            return "Letra ausente"
+        case .none:
+            return ""
         }
     }
     
     private var backgroundColor: Color {
         switch status {
         case .none:
-            return Color(red: 0.85, green: 0.85, blue: 0.85)
+            return DesignTokens.Colors.keyDefault
         case .wrong:
-            return Color(red: 0.45, green: 0.45, blue: 0.45)
+            return DesignTokens.Colors.absent
         case .misplaced:
-            return Color(red: 0.85, green: 0.73, blue: 0.20)
+            return DesignTokens.Colors.wrongPosition
         case .correct:
-            return Color(red: 0.40, green: 0.71, blue: 0.38)
+            return DesignTokens.Colors.correctPosition
         }
     }
     
     private var textColor: Color {
         switch status {
         case .none:
-            return .black
+            return DesignTokens.Colors.textPrimary
         default:
             return .white
         }
